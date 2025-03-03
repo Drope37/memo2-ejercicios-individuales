@@ -1,4 +1,3 @@
-# Avoid methods longer than 30 lines of code
 AllCops:
   SuggestExtensions: false
   NewCops: disable

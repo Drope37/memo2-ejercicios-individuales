@@ -4,7 +4,7 @@ describe 'Chopper' do
   let(:chopper) { Chopper.new }
 
   it 'chop de 3 y vacio deberia ser -1' do
-    expect(chopper.chop(3, [])).to eq -1 # rubocop:disable Lint/AmbiguousOperator
+    expect(chopper.chop(3, [])).to eq(-1) # rubocop:disable Lint/AmbiguousOperator
   end
 
 =begin # rubocop:disable all
