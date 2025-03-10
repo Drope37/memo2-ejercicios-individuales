@@ -22,6 +22,8 @@ unless ARGV.include?('--dry-run')
 end
 Dir[File.join(__dir__, '..', 'model', '*.rb')].each { |file| require file }
 
+require 'rack/test'
+
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate
   # assertion/expectation library such as wrong or the stdlib/minitest
@@ -52,4 +54,5 @@ RSpec.configure do |config|
   # inherited by the metadata hash of host groups and examples, rather than
   # triggering implicit auto-inclusion in groups with matching metadata.
   config.shared_context_metadata_behavior = :apply_to_host_groups
+  config.include Rack::Test::Methods
 end
