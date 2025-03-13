@@ -2,7 +2,7 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/ruby
 {
 	"name": "Ruby",
-	"image": "registry.gitlab.com/fiuba-memo2/imagen-para-katas:1.10.0",
+	"image": "registry.gitlab.com/fiuba-memo2/imagen-para-katas:1.11.0",
 	"forwardPorts": [4567],
 	"workspaceFolder": "/workspace",
 	"mounts": [

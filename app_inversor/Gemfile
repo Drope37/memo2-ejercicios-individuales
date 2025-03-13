@@ -10,6 +10,7 @@ gem 'rake'
 gem 'rspec'
 gem 'rubocop'
 gem 'rubocop-rspec'
+gem 'ruby-debug-ide'
 gem 'simplecov', require: false
 gem 'sinatra'
 gem 'sinatra-contrib'
