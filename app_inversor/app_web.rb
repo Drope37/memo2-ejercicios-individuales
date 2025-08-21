@@ -1,6 +1,8 @@
 require_relative './model/inversor'
 require 'sinatra'
 
+set :bind, '0.0.0.0'
+
 get '/' do
   'inversor web app'
 end
