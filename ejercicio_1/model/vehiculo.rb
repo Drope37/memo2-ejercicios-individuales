@@ -1,4 +1,4 @@
-require_relative 'cilindrada_invalida_error'
+require_relative 'errores'
 
 class Vehiculo
   DIVISOR_COEFICIENTE_IMPOSITIVO = 1_000_000.0
