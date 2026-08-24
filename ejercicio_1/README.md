@@ -1,7 +1,13 @@
-Inversor
+Cotizador
 ========
 
-Esta aplicación recibe como entrada una cadena de carecteres y devuelve, la cadena de caracteres recibida pero con la capitalización invertida. Por ejemplo: la entrada es "Mesa", entonces la salida es "mESA".
+Esta aplicación expone una API HTTP que, a partir de las especificaciones de un vehículo, calcula su coeficiente impositivo y su valor de mercado.
 
-La aplicación consta de un modelo que resuelve la lógica y dos puntos de entrada un web y otro de línea de comandos.
+    curl "localhost:4567/cotizar?tipo=auto&cilindrada=1000&kilometros=1000"
+    { "ci":1.0, "vm":500.0 }
 
+Parametros de entrada:
+
+* tipo: auto | camioneta | camion
+* cilindrada: 1000 | 1600 | 2000
+* kilometros: número natural o cero
