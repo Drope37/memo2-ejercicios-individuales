@@ -3,9 +3,11 @@ require_relative 'errores'
 class Vehiculo
   DIVISOR_COEFICIENTE_IMPOSITIVO = 1_000_000.0
   CILINDRADAS_VALIDAS = [1000, 1600, 2000].freeze
+  KILOMETRAJE_MINIMO = 0
 
   def initialize(cilindrada, kilometros)
     validar_cilindrada(cilindrada)
+    validar_kilometros(kilometros)
     @cilindrada = cilindrada
     @kilometros = kilometros
   end
@@ -22,5 +24,11 @@ class Vehiculo
     return if CILINDRADAS_VALIDAS.include?(cilindrada)
 
     raise CilindradaInvalidaError, "la cilindrada #{cilindrada} no es valida"
+  end
+
+  def validar_kilometros(kilometros)
+    return if kilometros >= KILOMETRAJE_MINIMO
+
+    raise KilometrajeInvalidoError, "el kilometraje #{kilometros} no es valido"
   end
 end
