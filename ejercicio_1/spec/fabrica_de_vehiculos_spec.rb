@@ -10,4 +10,9 @@ describe FabricaDeVehiculos do
         vehiculo = FabricaDeVehiculos.crear('camioneta', 1000, 1000)
         expect(vehiculo).to be_a(Camioneta)
     end
+
+    it 'crea un camion cuando el tipo es camion' do
+        vehiculo = FabricaDeVehiculos.crear('camion', 1000, 1000)
+        expect(vehiculo).to be_a(Camion)
+    end
 end
