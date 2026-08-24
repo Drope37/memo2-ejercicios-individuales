@@ -1,6 +1,7 @@
 class Auto
   PRECIO_BASE = 1000
   DIVISOR_COEFICIENTE_IMPOSITIVO = 1_000_000.0
+  DEPRECIACION_POR_KILOMETRO = 0.001
 
   def initialize(cilindrada, kilometros)
     @cilindrada = cilindrada
@@ -12,10 +13,10 @@ class Auto
   end
 
   def valor_de_mercado
-    500.0
+    (coeficiente_impositivo * PRECIO_BASE) / (1 + DEPRECIACION_POR_KILOMETRO * kilometros)
   end
 
   private
 
-  attr_reader :cilindrada
+  attr_reader :cilindrada, :kilometros
 end

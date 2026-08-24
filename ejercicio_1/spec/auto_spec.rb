@@ -15,5 +15,10 @@ describe Auto do
         auto = Auto.new(1000, 1000)
         expect(auto.valor_de_mercado).to eq(500.0)
     end
+
+    it 'el valor de mercado de un auto de 1000 cilindradas y 0 kilometros es 1000.0' do
+        auto = Auto.new(1000, 0)
+        expect(auto.valor_de_mercado).to eq(1000.0)
+    end
 end
 
