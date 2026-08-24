@@ -27,7 +27,7 @@ class Vehiculo
   end
 
   def validar_kilometros(kilometros)
-    return if kilometros >= KILOMETRAJE_MINIMO
+    return if kilometros.is_a?(Integer) && kilometros >= KILOMETRAJE_MINIMO
 
     raise KilometrajeInvalidoError, "el kilometraje #{kilometros} no es valido"
   end
