@@ -14,3 +14,4 @@ describe 'App web' do
     get '/'
     expect(last_response).to be_ok
   end
+end
