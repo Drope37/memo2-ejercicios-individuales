@@ -1,0 +1,2 @@
+class CilindradaInvalidaError < StandardError
+end
