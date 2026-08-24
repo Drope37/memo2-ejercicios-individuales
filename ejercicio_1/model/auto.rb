@@ -11,6 +11,10 @@ class Auto
     (PRECIO_BASE * cilindrada) / DIVISOR_COEFICIENTE_IMPOSITIVO
   end
 
+  def valor_de_mercado
+    500.0
+  end
+
   private
 
   attr_reader :cilindrada
