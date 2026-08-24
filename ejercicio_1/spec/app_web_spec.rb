@@ -2,6 +2,7 @@ ENV['APP_ENV'] = 'test'
 require 'spec_helper'
 require_relative '../app_web'
 require 'rack/test'
+require 'json'
 
 describe 'App web' do
   include Rack::Test::Methods
@@ -13,5 +14,13 @@ describe 'App web' do
   it 'responde en la raiz' do
     get '/'
     expect(last_response).to be_ok
+  end
+
+  it 'cotizar un auto de 1000 cilindradas y 1000 kilometros devuelve su ci y su vm en json' do
+    get '/cotizar?tipo=auto&cilindrada=1000&kilometros=1000'
+
+    expect(last_response).to be_ok
+    expect(last_response.content_type).to include('application/json')
+    expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.0, 'vm' => 500.0 })
   end
 end
