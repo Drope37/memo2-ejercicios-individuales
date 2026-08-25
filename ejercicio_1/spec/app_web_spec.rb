@@ -24,6 +24,20 @@ describe 'App web' do
     expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.0, 'vm' => 500.0 })
   end
 
+  it 'cotizar una camioneta de 1000 cilindradas y 2000 kilometros devuelve su ci y su vm' do
+    get '/cotizar?tipo=camioneta&cilindrada=1000&kilometros=2000'
+
+    expect(last_response).to be_ok
+    expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.5, 'vm' => 7.5 })
+  end
+
+  it 'cotizar un camion de 1000 cilindradas y 3000 kilometros devuelve su ci y su vm' do
+    get '/cotizar?tipo=camion&cilindrada=1000&kilometros=3000'
+
+    expect(last_response).to be_ok
+    expect(JSON.parse(last_response.body)).to eq({ 'ci' => 2.0, 'vm' => 5.0 })
+  end
+
   it 'cotizar redondea el valor de mercado a un decimal' do
     get '/cotizar?tipo=auto&cilindrada=1000&kilometros=300'
 
