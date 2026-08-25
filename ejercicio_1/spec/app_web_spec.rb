@@ -50,4 +50,10 @@ describe 'App web' do
     expect(last_response.status).to eq 400
     expect(JSON.parse(last_response.body)['error']).to include('3000')
   end
+
+  it 'cotizar sin parametros devuelve 400' do
+    get '/cotizar'
+
+    expect(last_response.status).to eq 400
+  end
 end

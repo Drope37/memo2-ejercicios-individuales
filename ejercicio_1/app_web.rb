@@ -6,6 +6,14 @@ DECIMALES_DE_LA_RESPUESTA = 1
 
 set :bind, '0.0.0.0'
 
+helpers do
+  def convertir_a_entero(valor)
+    Integer(valor)
+  rescue ArgumentError, TypeError
+    valor
+  end
+end
+
 get '/' do
   'cotizador'
 end
@@ -13,8 +21,8 @@ end
 get '/cotizar' do
   vehiculo = FabricaDeVehiculos.crear(
     params['tipo'],
-    Integer(params['cilindrada']),
-    Integer(params['kilometros'])
+    convertir_a_entero(params['cilindrada']),
+    convertir_a_entero(params['kilometros'])
   )
 
   content_type :json
