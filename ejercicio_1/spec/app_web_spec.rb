@@ -44,6 +44,19 @@ describe 'App web' do
     expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.0, 'vm' => 769.2 })
   end
 
+  it 'cotizar sin parametros devuelve 400' do
+    get '/cotizar'
+
+    expect(last_response.status).to eq 400
+  end
+
+  it 'cotizar con un tipo de vehiculo desconocido devuelve 400' do
+    get '/cotizar?tipo=avion&cilindrada=1000&kilometros=1000'
+
+    expect(last_response.status).to eq 400
+    expect(JSON.parse(last_response.body)['error']).to include('avion')
+  end
+
   it 'cotizar con una cilindrada invalida devuelve 400 y el detalle del error' do
     get '/cotizar?tipo=auto&cilindrada=3000&kilometros=1000'
 
@@ -51,9 +64,10 @@ describe 'App web' do
     expect(JSON.parse(last_response.body)['error']).to include('3000')
   end
 
-  it 'cotizar sin parametros devuelve 400' do
-    get '/cotizar'
+  it 'cotizar sin kilometros negativos devuelve 400' do
+    get '/cotizar?tipo=auto&cilindrada=1000&kilometros=-1'
 
     expect(last_response.status).to eq 400
+    expect(JSON.parse(last_response.body)['error']).to include('-1')
   end
 end
