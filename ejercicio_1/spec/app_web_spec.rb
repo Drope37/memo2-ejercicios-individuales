@@ -23,4 +23,10 @@ describe 'App web' do
     expect(last_response.content_type).to include('application/json')
     expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.0, 'vm' => 500.0 })
   end
+
+  it 'cotizar redondea el valor de mercado a un decimal' do
+    get '/cotizar?tipo=auto&cilindrada=1000&kilometros=300'
+
+    expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.0, 'vm' => 769.2 })
+  end
 end
