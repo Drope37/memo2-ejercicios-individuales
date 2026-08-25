@@ -1,8 +1,11 @@
-class CilindradaInvalidaError < StandardError
+class ErrorDeNegocio < StandardError
 end
 
-class KilometrajeInvalidoError < StandardError
+class CilindradaInvalidaError < ErrorDeNegocio
 end
 
-class TipoDeVehiculoInvalidoError < StandardError
+class KilometrajeInvalidoError < ErrorDeNegocio
+end
+
+class TipoDeVehiculoInvalidoError < ErrorDeNegocio
 end

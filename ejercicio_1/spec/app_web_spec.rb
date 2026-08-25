@@ -43,4 +43,11 @@ describe 'App web' do
 
     expect(JSON.parse(last_response.body)).to eq({ 'ci' => 1.0, 'vm' => 769.2 })
   end
+
+  it 'cotizar con una cilindrada invalida devuelve 400 y el detalle del error' do
+    get '/cotizar?tipo=auto&cilindrada=3000&kilometros=1000'
+
+    expect(last_response.status).to eq 400
+    expect(JSON.parse(last_response.body)['error']).to include('3000')
+  end
 end
