@@ -12,4 +12,10 @@ describe Vehiculo do
     it 'no se puede crear un vehiculo con un kilometraje que no sea entero' do
         expect { Vehiculo.new(1000, 1000.5) }.to raise_error(KilometrajeInvalidoError)
     end
+
+    it 'un vehiculo generico no sabe calcular su coeficiente porque no define un precio base' do
+        vehiculo = Vehiculo.new(1000, 0)
+
+        expect { vehiculo.coeficiente_impositivo }.to raise_error(NotImplementedError)
+    end
 end

@@ -20,6 +20,10 @@ class Vehiculo
 
   attr_reader :cilindrada, :kilometros
 
+  def precio_base
+    raise NotImplementedError, 'cada tipo de vehiculo define su precio base'
+  end
+
   def validar_cilindrada(cilindrada)
     return if CILINDRADAS_VALIDAS.include?(cilindrada)
 
