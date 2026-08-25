@@ -5,6 +5,8 @@ class Camioneta < Vehiculo
   MULTIPLICADOR_VALOR_DE_MERCADO = 3
   COEFICIENTE_DE_DESGASTE = 0.3
 
+  private_constant :PRECIO_BASE, :MULTIPLICADOR_VALOR_DE_MERCADO, :COEFICIENTE_DE_DESGASTE
+
   def valor_de_mercado
     (MULTIPLICADOR_VALOR_DE_MERCADO * coeficiente_impositivo * precio_base) / desgaste
   end

@@ -5,6 +5,8 @@ class Vehiculo
   CILINDRADAS_VALIDAS = [1000, 1600, 2000].freeze
   KILOMETRAJE_MINIMO = 0
 
+  private_constant :DIVISOR_COEFICIENTE_IMPOSITIVO, :CILINDRADAS_VALIDAS, :KILOMETRAJE_MINIMO
+
   def initialize(cilindrada, kilometros)
     validar_cilindrada(cilindrada)
     validar_kilometros(kilometros)
