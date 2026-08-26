@@ -54,7 +54,7 @@ describe 'App web' do
     get '/cotizar?tipo=avion&cilindrada=1000&kilometros=1000'
 
     expect(last_response.status).to eq 400
-    expect(last_responde.content_type).to include('application/json')
+    expect(last_response.content_type).to include('application/json')
     expect(JSON.parse(last_response.body)['error']).to include('avion')
   end
 
