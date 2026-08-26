@@ -14,6 +14,10 @@ helpers do
   end
 end
 
+get '/' do
+  'cotizador'
+end
+
 get '/cotizar' do
   vehiculo = FabricaDeVehiculos.crear(
     params['tipo'],
