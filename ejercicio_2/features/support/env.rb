@@ -22,3 +22,18 @@ end
 After do |_scenario|
   Faraday.post('/reset')
 end
+
+BASE_URL = ENV.fetch('BASE_URL', '')
+
+PRODUCT_URL = BASE_URL + '/productos'
+PROMO_URL   = BASE_URL + '/promos'
+CART_URL    = BASE_URL + '/carritos'
+PAY_URL     = BASE_URL + '/pagos'
+DATE_URL    = BASE_URL + '/date'
+
+DESCUENTO_2_POR_1       = '2x1'
+DESCUENTO_TARJETA       = 'tarjeta'
+DESCUENTO_EFECTIVO      = 'efectivo'
+DESCUENTO_FIN_DE_SEMANA = 'finde'
+DESCUENTO_CATEGORIA     = 'categoria'
+DESCUENTO_A_POR_B       = 'aporb'
