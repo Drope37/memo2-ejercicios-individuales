@@ -12,4 +12,8 @@ class Sistema
   def usuarios
     @repositorio_usuarios.all
   end
+
+  def crear_producto(nombre, precio)
+    Producto.new(nombre, precio)
+  end
 end

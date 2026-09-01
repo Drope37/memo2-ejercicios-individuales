@@ -74,6 +74,13 @@ post '/usuarios' do
   { id: usuario.id, email: usuario.email }.to_json
 end
 
+post '/productos' do
+  logger.debug("POST /productos: #{@params}")
+  producto = sistema.crear_producto(@params[:nombre], @params[:precio])
+  status 201
+  { nombre: producto.nombre, precio: producto.precio }.to_json
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
