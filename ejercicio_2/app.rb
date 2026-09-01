@@ -37,12 +37,7 @@ before do
   end
 end
 
-error PrecioInvalido do
-  status 400
-  { error: env['sinatra.error'].message }.to_json
-end
-
-error ProductoRepetido do
+error ErrorDeNegocio do
   status 400
   { error: env['sinatra.error'].message }.to_json
 end

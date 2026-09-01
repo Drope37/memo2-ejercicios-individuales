@@ -1,5 +1,4 @@
-class ProductoRepetido < StandardError
-end
+require_relative './errores'
 
 class Sistema
   def initialize(repositorio_productos)

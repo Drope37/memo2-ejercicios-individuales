@@ -1,5 +1,4 @@
-class PrecioInvalido < StandardError
-end
+require_relative './errores'
 
 class Producto
   attr_reader :nombre, :precio, :updated_on, :created_on
