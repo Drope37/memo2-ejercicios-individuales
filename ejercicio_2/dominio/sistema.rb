@@ -1,16 +1,6 @@
 class Sistema
-  def initialize(repositorio_usuarios)
-    @repositorio_usuarios = repositorio_usuarios
-  end
-
-  def crear_usuario(email)
-    usuario = Usuario.new(email)
-    @repositorio_usuarios.save(usuario)
-    usuario
-  end
-
-  def usuarios
-    @repositorio_usuarios.all
+  def initialize(repositorio_productos)
+    @repositorio_productos = repositorio_productos
   end
 
   def crear_producto(nombre, precio)

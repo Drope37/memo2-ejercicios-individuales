@@ -13,7 +13,6 @@ RSpec.configure do |config|
   end
 
   config.after :each do
-    RepositorioUsuarios.new.delete_all
     RepositorioProductos.new.delete_all
   end
 end
