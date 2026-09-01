@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Reset del estado
 
     Regla: el reset borra el estado de la aplicacion

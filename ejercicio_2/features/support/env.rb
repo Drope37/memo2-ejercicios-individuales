@@ -30,6 +30,7 @@ PROMO_URL   = BASE_URL + '/promos'
 CART_URL    = BASE_URL + '/carritos'
 PAY_URL     = BASE_URL + '/pagos'
 DATE_URL    = BASE_URL + '/date'
+RESET_URL   = BASE_URL + '/reset'
 
 DESCUENTO_2_POR_1       = '2x1'
 DESCUENTO_TARJETA       = 'tarjeta'
