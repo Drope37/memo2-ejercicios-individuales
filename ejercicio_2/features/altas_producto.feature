@@ -13,7 +13,6 @@ Característica: Altas de productos
             Entonces el producto "Gaseosa" queda registrado
     
     Regla: no puede crearse un producto con precio 0
-        @wip
         Escenario: PD3 - Producto con precio 0 da error
             Cuando el producto "Gaseosa" que cuesta 0
             Entonces entonces obtengo error

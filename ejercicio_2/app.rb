@@ -37,6 +37,11 @@ before do
   end
 end
 
+error PrecioInvalido do
+  status 400
+  { error: env['sinatra.error'].message }.to_json
+end
+
 def sistema
   settings.sistema
 end

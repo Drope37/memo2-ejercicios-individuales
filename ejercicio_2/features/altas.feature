@@ -1,16 +1,15 @@
 # language: es
-@wip
 Característica: Altas
 
   Regla: no pueden crearse productos repetidos
-
+    @wip
     Escenario: AP1 - Cuando doy de alta un producto repetido obtengo error
       Dado el producto "Gaseosa" que cuesta 10
       Cuando creo otro producto "Gaseosa"
       Entonces entonces obtengo error
 
   Regla: no pueden crearse promos con precio negativo
-
+    @wip
     Escenario: AP2 - Cuando doy de alta una promo con descuento negativo obtengo error
       Cuando la promo Tarjeta para el producto "Gaseosa" con -1 %
       Entonces entonces obtengo error
@@ -22,7 +21,7 @@ Característica: Altas
       Entonces entonces obtengo error  
 
   Regla: no pueden crearse mas de una promo sobre el mismo producto
-
+    @wip
     Escenario: AP4 - Cuando doy de alta una promo del mismo tipo sobre el mismo producto obtengo error
       Dado el producto "Yerba" que cuesta 5
       Cuando la promo Tarjeta para el producto "Yerba" con 10 %
