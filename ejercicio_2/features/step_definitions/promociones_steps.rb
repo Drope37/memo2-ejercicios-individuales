@@ -6,7 +6,8 @@ Dado('el producto {string} que cuesta {int}') do |producto, precio|
   @response = Faraday.post(PRODUCT_URL, @request.to_json, 'Content-Type' => 'application/json')
 end
 
-Dado('el producto {string} que cuesta {int} y pertenece a la categoria {string}') do |producto, precio, categoria|
+Dado('el producto {string} que cuesta {int} y pertenece a la categoria {string}') do \
+  |producto, precio, categoria|
   @request = {
     "nombre": producto,
     "precio": precio,

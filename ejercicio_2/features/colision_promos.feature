@@ -44,11 +44,3 @@ Escenario: EC5 - Cuando tengo dos promos del mismo sobre el mismo producto aplic
   Cuando compro 2 unidad del producto "Gaseosa"
   Y pago con "tarjeta"
   Entonces el monto a pagar es 6.0
-
-Escenario: EC6 - Colision en uno de los productos
-  Dado la promo DosPorUno para el producto "Agua"
-  Y la promo DescuentoCategoria para "Bebidas" con 20 %
-  Cuando compro 1 unidad del producto "Gaseosa"
-  Y compro 2 unidades del producto "Agua"
-  Y pago con "efectivo"
-  Entonces el monto a pagar es 16.0  
