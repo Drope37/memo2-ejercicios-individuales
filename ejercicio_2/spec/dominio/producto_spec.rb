@@ -7,4 +7,8 @@ describe Producto do
     expect(producto.nombre).to eq('Gaseosa')
     expect(producto.precio).to eq(10)
   end
+
+  it 'deberia rechazar un precio negativo' do
+    expect { described_class.new('Gaseosa', -10) }.to raise_error(PrecioInvalido)
+  end
 end
