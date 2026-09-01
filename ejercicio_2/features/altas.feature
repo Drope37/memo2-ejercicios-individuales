@@ -2,7 +2,6 @@
 Característica: Altas
 
   Regla: no pueden crearse productos repetidos
-    @wip
     Escenario: AP1 - Cuando doy de alta un producto repetido obtengo error
       Dado el producto "Gaseosa" que cuesta 10
       Cuando creo otro producto "Gaseosa"

@@ -42,6 +42,11 @@ error PrecioInvalido do
   { error: env['sinatra.error'].message }.to_json
 end
 
+error ProductoRepetido do
+  status 400
+  { error: env['sinatra.error'].message }.to_json
+end
+
 def sistema
   settings.sistema
 end
