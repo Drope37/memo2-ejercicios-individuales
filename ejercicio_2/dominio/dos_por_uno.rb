@@ -4,4 +4,8 @@ class DosPorUno
   def initialize(producto)
     @producto = producto
   end
+
+  def self.crear(producto, _descuento)
+    new(producto)
+  end
 end
