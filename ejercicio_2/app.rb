@@ -71,6 +71,13 @@ post '/productos' do
   { id: producto.id }.to_json
 end
 
+post '/promos' do
+  logger.debug("POST /promos: #{@params}")
+  promocion = sistema.crear_promocion(@params[:nombre], @params[:producto], @params[:descuento])
+  status 201
+  { id: promocion.id }.to_json
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
