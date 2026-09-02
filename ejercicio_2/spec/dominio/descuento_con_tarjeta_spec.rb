@@ -8,7 +8,11 @@ describe DescuentoConTarjeta do
     expect(promo.descuento).to eq(10)
   end
 
-  it 'deberia rechazar un descuento 0' do
+  it 'deberia rechazar un descuento del 0%' do
     expect { described_class.new('Gaseosa', 0) }.to raise_error(DescuentoInvalido)
+  end
+
+  it 'deberia rechazar un descuento del 150%' do
+    expect { described_class.new('Gaseosa', 150) }.to raise_error(DescuentoInvalido)
   end
 end
