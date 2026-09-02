@@ -34,7 +34,4 @@ RESET_URL   = BASE_URL + '/reset'
 
 DESCUENTO_2_POR_1       = '2x1'
 DESCUENTO_TARJETA       = 'tarjeta'
-DESCUENTO_EFECTIVO      = 'efectivo'
 DESCUENTO_FIN_DE_SEMANA = 'finde'
-DESCUENTO_CATEGORIA     = 'categoria'
-DESCUENTO_A_POR_B       = 'aporb'

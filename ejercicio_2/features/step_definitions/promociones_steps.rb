@@ -24,45 +24,10 @@ Dado('la promo DosPorUno para el producto {string}') do |producto|
   @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
 end
 
-Dado('la promo APorB para el producto {string} y {string}') do |producto_a, producto_b|
-  @request = {
-    "nombre": DESCUENTO_A_POR_B,
-    "producto": producto_a,
-    "producto2": producto_b
-  }
-  @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
-end
-
-Dado('la promo SegundaUnidad para el producto {string} con {int} %') do |producto, descuento|
-  @request = {
-    "nombre": DESCUENTO_2_UNIDAD,
-    "producto": producto,
-    "descuento": descuento
-  }
-  @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
-end
-
 Dado('la promo Tarjeta para el producto {string} con {int} %') do |producto, descuento|
   @request = {
     "nombre": DESCUENTO_TARJETA,
     "producto": producto,
-    "descuento": descuento
-  }
-  @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
-end
-
-Dado('la promo Efectivo con {int} %') do |descuento|
-  @request = {
-    "nombre": DESCUENTO_EFECTIVO,
-    "descuento": descuento
-  }
-  @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
-end
-
-Dado('la promo DescuentoCategoria para {string} con {int} %') do |categoria, descuento|
-  @request = {
-    "nombre": DESCUENTO_CATEGORIA,
-    "categoria": categoria,
     "descuento": descuento
   }
   @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
