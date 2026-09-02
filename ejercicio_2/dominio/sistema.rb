@@ -23,6 +23,10 @@ class Sistema
       raise ProductoInexistente, "el producto #{producto} no existe"
     end
 
+    if @repositorio_promociones.buscar_por_tipo_y_producto(tipo, producto)
+      raise PromocionDuplicada, "ya existe la promocion #{tipo} para #{producto}"
+    end
+
     @repositorio_promociones.save(promocion)
     promocion
   end

@@ -12,3 +12,6 @@ end
 
 class ProductoInexistente < ErrorDeNegocio
 end
+
+class PromocionDuplicada < ErrorDeNegocio
+end

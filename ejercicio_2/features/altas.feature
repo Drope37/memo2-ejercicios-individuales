@@ -22,7 +22,7 @@ Característica: Altas
       Entonces entonces obtengo error  
 
   Regla: no pueden crearse mas de una promo sobre el mismo producto
-    @wip
+  
     Escenario: AP4 - Cuando doy de alta una promo del mismo tipo sobre el mismo producto obtengo error
       Dado el producto "Yerba" que cuesta 5
       Cuando la promo Tarjeta para el producto "Yerba" con 10 %
