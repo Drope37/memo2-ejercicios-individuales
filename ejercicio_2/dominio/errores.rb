@@ -6,3 +6,6 @@ end
 
 class ProductoRepetido < ErrorDeNegocio
 end
+
+class DescuentoInvalido < ErrorDeNegocio
+end
