@@ -9,3 +9,6 @@ end
 
 class DescuentoInvalido < ErrorDeNegocio
 end
+
+class ProductoInexistente < ErrorDeNegocio
+end

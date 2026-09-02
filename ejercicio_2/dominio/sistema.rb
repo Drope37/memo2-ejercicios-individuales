@@ -1,8 +1,10 @@
 require_relative './errores'
+require_relative './fabrica_de_promociones'
 
 class Sistema
-  def initialize(repositorio_productos)
+  def initialize(repositorio_productos, repositorio_promociones)
     @repositorio_productos = repositorio_productos
+    @repositorio_promociones = repositorio_promociones
   end
 
   def crear_producto(nombre, precio)
@@ -15,7 +17,18 @@ class Sistema
     producto
   end
 
+  def crear_promocion(tipo, producto, descuento)
+    promocion = FabricaDePromociones.crear(tipo, producto, descuento)
+    unless @repositorio_productos.buscar_por_nombre(producto)
+      raise ProductoInexistente, "el producto #{producto} no existe"
+    end
+
+    @repositorio_promociones.save(promocion)
+    promocion
+  end
+
   def reset
     @repositorio_productos.delete_all
+    @repositorio_promociones.delete_all
   end
 end
