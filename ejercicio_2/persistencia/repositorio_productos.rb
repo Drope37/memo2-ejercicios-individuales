@@ -12,7 +12,9 @@ class RepositorioProductos < AbstractRepository
   protected
 
   def load_object(a_hash)
-    Producto.new(a_hash[:nombre], a_hash[:precio], a_hash[:id])
+    producto = Producto.new(a_hash[:nombre], a_hash[:precio])
+    producto.id = a_hash[:id]
+    producto
   end
 
   def changeset(producto)
