@@ -13,4 +13,8 @@ class PromocionConDescuento
     @producto = producto
     @descuento = descuento
   end
+
+  def self.crear(producto, descuento)
+    new(producto, descuento)
+  end
 end

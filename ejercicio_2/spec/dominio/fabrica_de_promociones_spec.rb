@@ -6,4 +6,16 @@ describe FabricaDePromociones do
 
     expect(promo).to be_a(DosPorUno)
   end
+
+  it 'deberia crear una promocion tarjeta' do
+    promo = described_class.crear('tarjeta', 'Gaseosa', 10)
+
+    expect(promo).to be_a(DescuentoConTarjeta)
+  end
+
+  it 'deberia crear una promocion finde' do
+    promo = described_class.crear('finde', 'Gaseosa', 10)
+
+    expect(promo).to be_a(DescuentoDeFinDeSemana)
+  end
 end
