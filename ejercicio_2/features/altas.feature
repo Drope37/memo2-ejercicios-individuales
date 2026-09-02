@@ -10,12 +10,14 @@ Característica: Altas
   Regla: no pueden crearse promos con precio negativo
     @wip
     Escenario: AP2 - Cuando doy de alta una promo con descuento negativo obtengo error
+      Dado el producto "Gaseosa" que cuesta 10 
       Cuando la promo Tarjeta para el producto "Gaseosa" con -1 %
       Entonces entonces obtengo error
 
   Regla: no pueden crearse productos con precio negativo
 
     Escenario: AP3 - Cuando doy de alta un producto con precio negativo obtengo error
+      Dado el producto "Gaseosa" que cuesta 10
       Cuando el producto "Gaseosa" que cuesta -10
       Entonces entonces obtengo error  
 
