@@ -5,6 +5,11 @@ class RepositorioPromociones < AbstractRepository
   self.table_name = :promociones
   self.model_class = 'Promocion'
 
+  def buscar_por_tipo_y_producto(tipo, producto)
+    fila = dataset.first(tipo: tipo, producto: producto)
+    load_object(fila) unless fila.nil?
+  end
+
   protected
 
   def load_object(a_hash)

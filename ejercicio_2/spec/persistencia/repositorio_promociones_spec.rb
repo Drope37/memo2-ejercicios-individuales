@@ -13,4 +13,17 @@ describe RepositorioPromociones, :integration do
     expect(recuperada.producto).to eq('Gaseosa')
     expect(recuperada.descuento).to eq(10)
   end
+
+  it 'deberia encontrar una promo por su tipo y producto' do
+    repositorio = described_class.new
+    repositorio.save(DescuentoConTarjeta.new('Gaseosa', 10))
+
+    encontrada = repositorio.buscar_por_tipo_y_producto('tarjeta', 'Gaseosa')
+
+    expect(encontrada).to be_a(DescuentoConTarjeta)
+  end
+
+  it 'deberia devolver nil si no hay una promo de ese tipo para ese producto' do
+    expect(described_class.new.buscar_por_tipo_y_producto('tarjeta', 'Gaseosa')).to be_nil
+  end
 end
