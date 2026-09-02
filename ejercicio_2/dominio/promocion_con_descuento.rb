@@ -3,7 +3,8 @@ require_relative './errores'
 class PromocionConDescuento
   DESCUENTO_MAXIMO = 100
 
-  attr_reader :producto, :descuento
+  attr_reader :producto, :descuento, :created_on, :updated_on
+  attr_accessor :id
 
   def initialize(producto, descuento)
     unless descuento.positive? && descuento <= DESCUENTO_MAXIMO

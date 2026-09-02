@@ -12,4 +12,8 @@ class FabricaDePromociones
   def self.crear(tipo, producto, descuento)
     TIPOS.fetch(tipo).crear(producto, descuento)
   end
+
+  def self.tipo_de(promocion)
+    TIPOS.key(promocion.class)
+  end
 end

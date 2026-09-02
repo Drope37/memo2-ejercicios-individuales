@@ -1,5 +1,6 @@
 class DosPorUno
-  attr_reader :producto
+  attr_reader :producto, :descuento, :created_on, :updated_on
+  attr_accessor :id
 
   def initialize(producto)
     @producto = producto
