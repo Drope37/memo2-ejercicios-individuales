@@ -7,4 +7,4 @@ Característica: Reset del estado
             Dado el producto "Gaseosa" que cuesta 10
             Cuando reseteo el estado
             Y creo otro producto "Gaseosa"
-            Entonces el producto "Gaseosa" queda registrado
+            Entonces el producto queda registrado

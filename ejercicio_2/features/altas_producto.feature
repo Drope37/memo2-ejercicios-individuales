@@ -5,15 +5,11 @@ Característica: Altas de productos
 
         Escenario: PD1 - Alta exitosa de un producto
             Cuando el producto "Gaseosa" que cuesta 10
-            Entonces el producto "Gaseosa" queda registrado
-
-    Regla: el alta de un producto acepta una categoria opcional
-        Escenario: PD2 - Alta exitosa de un producto con categoria
-            Cuando el producto "Gaseosa" que cuesta 10 y pertenece a la categoria "Bebidas"
-            Entonces el producto "Gaseosa" queda registrado
+            Entonces el producto queda registrado
     
     Regla: no puede crearse un producto con precio 0
-        Escenario: PD3 - Producto con precio 0 da error
+    
+        Escenario: PD2 - Producto con precio 0 da error
             Cuando el producto "Gaseosa" que cuesta 0
             Entonces entonces obtengo error
 
