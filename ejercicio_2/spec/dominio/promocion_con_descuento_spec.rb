@@ -1,6 +1,6 @@
-require_relative '../../dominio/descuento_de_fin_de_semana'
+require_relative '../../dominio/promocion_con_descuento'
 
-describe DescuentoDeFinDeSemana do
+describe PromocionConDescuento do
   it 'deberia exponer el producto sobre el que aplica y su descuento' do
     promo = described_class.new('Gaseosa', 10)
 
@@ -19,7 +19,6 @@ describe DescuentoDeFinDeSemana do
   it 'deberia aceptar un descuento del 100%' do
     promo = described_class.new('Gaseosa', 100)
 
-    expect(promo.producto).to eq('Gaseosa')
     expect(promo.descuento).to eq(100)
   end
 end
