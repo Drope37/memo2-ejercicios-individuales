@@ -19,10 +19,6 @@ def app
 end
 
 
-After do |_scenario|
-  Faraday.post('/reset')
-end
-
 BASE_URL = ENV.fetch('BASE_URL', '')
 
 PRODUCT_URL = BASE_URL + '/productos'
@@ -35,3 +31,9 @@ RESET_URL   = BASE_URL + '/reset'
 DESCUENTO_2_POR_1       = '2x1'
 DESCUENTO_TARJETA       = 'tarjeta'
 DESCUENTO_FIN_DE_SEMANA = 'finde'
+
+
+After do |_scenario|
+  response = Faraday.post(RESET_URL)
+  expect(response.status).to eq(200)
+end
