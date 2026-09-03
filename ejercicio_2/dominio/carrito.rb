@@ -15,4 +15,8 @@ class Carrito
   def cantidad_de_items
     @items.sum(&:cantidad)
   end
+
+  def cada_item(&bloque)
+    @items.each(&bloque)
+  end
 end
