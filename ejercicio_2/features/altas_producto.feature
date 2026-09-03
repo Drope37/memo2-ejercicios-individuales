@@ -14,7 +14,7 @@ Característica: Altas de productos
             Entonces entonces obtengo error
 
     Regla: el nombre y el precio son obligatorios
-        @wip
+
         Escenario: PD4 - Alta de un producto sin nombre da error
             Cuando doy de alta un producto sin nombre
             Entonces entonces obtengo error

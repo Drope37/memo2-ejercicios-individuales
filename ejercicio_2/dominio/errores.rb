@@ -1,16 +1,19 @@
 class ErrorDeNegocio < StandardError
 end
 
-class PrecioInvalido < ErrorDeNegocio
+class ProductoInexistente < ErrorDeNegocio
 end
 
 class ProductoRepetido < ErrorDeNegocio
 end
 
-class DescuentoInvalido < ErrorDeNegocio
+class NombreInvalido < ErrorDeNegocio
 end
 
-class ProductoInexistente < ErrorDeNegocio
+class PrecioInvalido < ErrorDeNegocio
+end
+
+class DescuentoInvalido < ErrorDeNegocio
 end
 
 class PromocionDuplicada < ErrorDeNegocio
