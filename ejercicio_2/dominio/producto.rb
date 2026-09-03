@@ -5,7 +5,7 @@ class Producto
   attr_accessor :id
 
   def initialize(nombre, precio)
-    raise PrecioInvalido, "el precio #{precio} es invalido" unless precio.positive?
+    raise PrecioInvalido, "el precio #{precio} es invalido" unless precio&.positive?
     raise NombreInvalido, "el nombre #{nombre} es invalido" if nombre.nil?
 
     @nombre = nombre

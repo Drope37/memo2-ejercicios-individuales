@@ -18,7 +18,7 @@ Característica: Altas de productos
         Escenario: PD4 - Alta de un producto sin nombre da error
             Cuando doy de alta un producto sin nombre
             Entonces entonces obtengo error
-        @wip
+
         Escenario: PD5 - Alta de un producto sin precio da error
             Cuando doy de alta un producto sin precio
             Entonces entonces obtengo error

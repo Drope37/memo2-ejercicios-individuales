@@ -7,6 +7,11 @@ Cuando('doy de alta un producto sin nombre') do
   @response = Faraday.post(PRODUCT_URL, @request.to_json, 'Content-Type' => 'application/json')
 end
 
+Cuando('doy de alta un producto sin precio') do
+  @request = { nombre: 'Gaseosa' }
+  @response = Faraday.post(PRODUCT_URL, @request.to_json, 'Content-Type' => 'application/json')
+end
+
 Entonces('el producto queda registrado') do
   expect(@response.status).to eq 201
   expect(JSON.parse(@response.body)['id']).to be_positive
