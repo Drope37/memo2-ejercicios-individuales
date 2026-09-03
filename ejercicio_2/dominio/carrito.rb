@@ -1,11 +1,18 @@
+require_relative './item_de_compra'
+
 class Carrito
   attr_reader :identificador
 
   def initialize(identificador)
     @identificador = identificador
+    @items = []
+  end
+
+  def agregar(producto, cantidad)
+    @items << ItemDeCompra.new(producto, cantidad)
   end
 
   def cantidad_de_items
-    0
+    @items.sum(&:cantidad)
   end
 end
