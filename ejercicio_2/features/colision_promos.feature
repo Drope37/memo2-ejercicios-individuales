@@ -34,7 +34,7 @@ Escenario: EC4 - Cuando tengo promo 2x1 y tarjeta y pago con tarjeta aplica 2x1
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Cuando compro 3 unidad del producto "Gaseosa"
   Y pago con "tarjeta"
-  Entonces el monto a pagar es 20.
+  Entonces el monto a pagar es 20.0
 
 Escenario: EC5 - Cuando tengo dos promos del mismo sobre el mismo producto aplica la primera
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
