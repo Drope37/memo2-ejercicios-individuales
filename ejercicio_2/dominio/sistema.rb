@@ -2,7 +2,8 @@ require_relative './errores'
 require_relative './fabrica_de_promociones'
 
 class Sistema
-  def initialize(repositorio_productos, repositorio_promociones)
+  def initialize(repositorio_carritos, repositorio_productos, repositorio_promociones)
+    @repositorio_carritos = repositorio_carritos
     @repositorio_productos = repositorio_productos
     @repositorio_promociones = repositorio_promociones
   end
@@ -31,7 +32,19 @@ class Sistema
     promocion
   end
 
+  def agregar_al_carrito(identificador, producto, cantidad)
+    unless @repositorio_productos.buscar_por_nombre(producto)
+      raise ProductoInexistente, "el producto #{producto} no existe"
+    end
+
+    carrito = @repositorio_carritos.buscar_por_identificador(identificador)
+    carrito.agregar(producto, cantidad)
+    @repositorio_carritos.guardar(carrito)
+    carrito
+  end
+
   def reset
+    @repositorio_carritos.delete_all
     @repositorio_productos.delete_all
     @repositorio_promociones.delete_all
   end

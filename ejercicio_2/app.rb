@@ -18,7 +18,8 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioProductos.new, RepositorioPromociones.new)
+  set :sistema,
+      Sistema.new(RepositorioCarritos.new, RepositorioProductos.new, RepositorioPromociones.new)
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -76,6 +77,13 @@ post '/promos' do
   promocion = sistema.crear_promocion(@params[:nombre], @params[:producto], @params[:descuento])
   status 201
   { id: promocion.id }.to_json
+end
+
+post '/carritos' do
+  logger.debug("POST /carritos: #{@params}")
+  carrito = sistema.agregar_al_carrito(@params[:carrito], @params[:producto], @params[:cantidad])
+  status 200
+  { cantidad_de_items: carrito.cantidad_de_items }.to_json
 end
 
 get '/openapi.json' do

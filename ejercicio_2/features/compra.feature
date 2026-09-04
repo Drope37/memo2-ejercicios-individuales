@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Compra
 
     Antecedentes:
@@ -7,14 +6,30 @@ Característica: Compra
         Y el producto "Cereal" que cuesta 5
 
     Regla: el monto es la suma del precio por la cantidad de cada producto
-
+        @wip
         Escenario: C1 - Compra de un solo producto
             Cuando compro 1 unidad del producto "Gaseosa"
             Y pago con "efectivo"
             Entonces el monto a pagar es 10.0
-
+        @wip
         Escenario: C2 - Compra de varios productos con cantidades
             Cuando compro 2 unidades del producto "Gaseosa"
             Y compro 3 unidades del producto "Cereal"
             Y pago con "efectivo"
             Entonces el monto a pagar es 35.0
+
+    Regla: agregar el mismo producto dos veces acumula sus unidades
+        @wip
+        Escenario: C3 - El 2x1 aplica sobre el total de unidades del producto
+            Dado la promo DosPorUno para el producto "Gaseosa"
+            Cuando compro 3 unidades del producto "Gaseosa"
+            Y compro 3 unidades del producto "Gaseosa"
+            Y pago con "efectivo"
+            Entonces el monto a pagar es 30.0
+
+    Regla: agregar un producto al carrito devuelve la cantidad de items
+
+        Escenario: C4 - Agregar productos devuelve la cantidad de items del carrito
+            Cuando compro 2 unidades del producto "Gaseosa"
+            Y compro 3 unidades del producto "Cereal"
+            Entonces el carrito tiene 5 items
