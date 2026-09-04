@@ -6,12 +6,12 @@ Característica: Compra
         Y el producto "Cereal" que cuesta 5
 
     Regla: el monto es la suma del precio por la cantidad de cada producto
-        @wip
+
         Escenario: C1 - Compra de un solo producto
             Cuando compro 1 unidad del producto "Gaseosa"
             Y pago con "efectivo"
             Entonces el monto a pagar es 10.0
-        @wip
+
         Escenario: C2 - Compra de varios productos con cantidades
             Cuando compro 2 unidades del producto "Gaseosa"
             Y compro 3 unidades del producto "Cereal"
@@ -33,3 +33,12 @@ Característica: Compra
             Cuando compro 2 unidades del producto "Gaseosa"
             Y compro 3 unidades del producto "Cereal"
             Entonces el carrito tiene 5 items
+    
+    Regla: el carrito se vacia despues del checkout
+
+        Escenario: C5 - Despues de pagar, el carrito arranca de nuevo
+            Cuando compro 2 unidades del producto "Gaseosa"
+            Y pago con "efectivo"
+            Y compro 1 unidad del producto "Cereal"
+            Y pago con "efectivo"
+            Entonces el monto a pagar es 5.0

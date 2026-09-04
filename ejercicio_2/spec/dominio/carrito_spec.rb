@@ -25,4 +25,13 @@ describe Carrito do
 
     expect(carrito.monto_a_pagar).to eq(35)
   end
+
+  it 'deberia quedar vacio luego de vaciarlo' do
+    carrito = described_class.new(1)
+    carrito.agregar(Producto.new('Gaseosa', 10), 2)
+
+    carrito.vaciar
+
+    expect(carrito.cantidad_de_items).to eq(0)
+  end
 end

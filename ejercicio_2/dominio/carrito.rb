@@ -23,4 +23,8 @@ class Carrito
   def monto_a_pagar
     @items.sum(&:subtotal)
   end
+
+  def vaciar
+    @items = []
+  end
 end

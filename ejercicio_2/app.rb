@@ -88,6 +88,13 @@ post '/carritos' do
   { cantidad_de_items: carrito.cantidad_de_items }.to_json
 end
 
+post '/pagos' do
+  logger.debug("POST /pagos: #{@params}")
+  monto = sistema.pagar(@params[:carrito])
+  status 201
+  { monto_a_pagar: monto.to_f }.to_json
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)

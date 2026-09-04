@@ -38,6 +38,14 @@ class Sistema
     carrito
   end
 
+  def pagar(identificador)
+    carrito = @repositorio_carritos.buscar_por_identificador(identificador)
+    monto = carrito.monto_a_pagar
+    carrito.vaciar
+    @repositorio_carritos.guardar(carrito)
+    monto
+  end
+
   def reset
     @repositorio_carritos.delete_all
     @repositorio_productos.delete_all
