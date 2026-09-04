@@ -7,7 +7,8 @@ describe Sistema do
     gaseosa = Producto.new('Gaseosa', 10)
     repo_productos = double('RepositorioProductos', buscar_por_nombre: gaseosa)
     repo_promos = double('RepositorioPromociones')
-    sistema = described_class.new(double('Carritos'), repo_productos, repo_promos)
+    sistema = described_class.new(carritos: double('Carritos'), productos: repo_productos,
+                                  promociones: repo_promos)
 
     expect { sistema.crear_producto('Gaseosa', 20) }.to raise_error(ProductoRepetido)
   end
@@ -15,7 +16,8 @@ describe Sistema do
   it 'deberia rechazar una promo sobre un producto que no existe' do
     repo_productos = double('RepositorioProductos', buscar_por_nombre: nil)
     repo_promos = double('RepositorioPromociones')
-    sistema = described_class.new(double('Carritos'), repo_productos, repo_promos)
+    sistema = described_class.new(carritos: double('Carritos'), productos: repo_productos,
+                                  promociones: repo_promos)
 
     expect { sistema.crear_promocion('tarjeta', 'Gaseosa', 10) }.to raise_error(ProductoInexistente)
   end
@@ -25,14 +27,16 @@ describe Sistema do
     promo = DescuentoConTarjeta.new('Gaseosa', 10)
     repo_productos = double('RepositorioProductos', buscar_por_nombre: gaseosa)
     repo_promos = double('RepositorioPromociones', buscar_por_tipo_y_producto: promo)
-    sistema = described_class.new(double('Carritos'), repo_productos, repo_promos)
+    sistema = described_class.new(carritos: double('Carritos'), productos: repo_productos,
+                                  promociones: repo_promos)
 
     expect { sistema.crear_promocion('tarjeta', 'Gaseosa', 20) }.to raise_error(PromocionDuplicada)
   end
 
   it 'deberia rechazar agregar al carrito un producto que no existe' do
     repo_productos = double('RepositorioProductos', buscar_por_nombre: nil)
-    sistema = described_class.new(double('Carritos'), repo_productos, double('Promos'))
+    sistema = described_class.new(carritos: double('Carritos'), productos: repo_productos,
+                                  promociones: double('Promos'))
 
     expect { sistema.agregar_al_carrito(1, 'Gaseosa', 2) }.to raise_error(ProductoInexistente)
   end

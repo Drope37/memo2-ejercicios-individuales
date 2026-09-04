@@ -2,10 +2,10 @@ require_relative './errores'
 require_relative './fabrica_de_promociones'
 
 class Sistema
-  def initialize(repositorio_carritos, repositorio_productos, repositorio_promociones)
-    @repositorio_carritos = repositorio_carritos
-    @repositorio_productos = repositorio_productos
-    @repositorio_promociones = repositorio_promociones
+  def initialize(carritos:, productos:, promociones:)
+    @repositorio_carritos = carritos
+    @repositorio_productos = productos
+    @repositorio_promociones = promociones
   end
 
   def crear_producto(nombre, precio)

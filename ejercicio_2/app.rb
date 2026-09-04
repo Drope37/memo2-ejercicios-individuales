@@ -19,7 +19,8 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :sistema,
-      Sistema.new(RepositorioCarritos.new, RepositorioProductos.new, RepositorioPromociones.new)
+      Sistema.new(carritos: RepositorioCarritos.new, productos: RepositorioProductos.new,
+                  promociones: RepositorioPromociones.new)
   customer_logger.info('Iniciando sistema...')
 end
 
