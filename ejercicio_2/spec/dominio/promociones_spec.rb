@@ -8,14 +8,14 @@ describe Promociones do
     gaseosa = Producto.new('Gaseosa', 10)
     promociones = described_class.new([])
 
-    expect(promociones.monto_de(ItemDeCompra.new(gaseosa, 2))).to eq(20)
+    expect(promociones.monto_de(ItemDeCompra.new(gaseosa, 2), 'efectivo')).to eq(20)
   end
 
   it 'deberia aplicar la promocion del producto cuando hay una' do
     gaseosa = Producto.new('Gaseosa', 10)
     promociones = described_class.new([DosPorUno.new(gaseosa)])
 
-    expect(promociones.monto_de(ItemDeCompra.new(gaseosa, 2))).to eq(10)
+    expect(promociones.monto_de(ItemDeCompra.new(gaseosa, 2), 'efectivo')).to eq(10)
   end
 
   it 'deberia cobrar el subtotal cuando la promocion es de otro producto' do
@@ -23,6 +23,6 @@ describe Promociones do
     cereal = Producto.new('Cereal', 5)
     promociones = described_class.new([DosPorUno.new(gaseosa)])
 
-    expect(promociones.monto_de(ItemDeCompra.new(cereal, 2))).to eq(10)
+    expect(promociones.monto_de(ItemDeCompra.new(cereal, 2), 'efectivo')).to eq(10)
   end
 end

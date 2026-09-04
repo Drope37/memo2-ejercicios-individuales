@@ -24,7 +24,7 @@ describe Carrito do
     carrito.agregar(Producto.new('Gaseosa', 10), 2)
     carrito.agregar(Producto.new('Cereal', 5), 3)
 
-    expect(carrito.monto_a_pagar(Promociones.new([]))).to eq(35)
+    expect(carrito.monto_a_pagar(Promociones.new([]), 'efectivo')).to eq(35)
   end
 
   it 'deberia quedar vacio luego de vaciarlo' do
@@ -43,6 +43,6 @@ describe Carrito do
     carrito.agregar(gaseosa, 3)
     carrito.agregar(gaseosa, 3)
 
-    expect(carrito.monto_a_pagar(Promociones.new([DosPorUno.new(gaseosa)]))).to eq(30)
+    expect(carrito.monto_a_pagar(Promociones.new([DosPorUno.new(gaseosa)]), 'efectivo')).to eq(30)
   end
 end

@@ -14,13 +14,13 @@ describe DosPorUno do
     gaseosa = Producto.new('Gaseosa', 10)
     promo = described_class.new(gaseosa)
 
-    expect(promo.aplicar(ItemDeCompra.new(gaseosa, 2))).to eq(10)
+    expect(promo.aplicar(ItemDeCompra.new(gaseosa, 2), 'efectivo')).to eq(10)
   end
 
   it 'deberia cobrar la unidad suelta cuando la cantidad es impar' do
     gaseosa = Producto.new('Gaseosa', 10)
     promo = described_class.new(gaseosa)
 
-    expect(promo.aplicar(ItemDeCompra.new(gaseosa, 3))).to eq(20)
+    expect(promo.aplicar(ItemDeCompra.new(gaseosa, 3), 'efectivo')).to eq(20)
   end
 end

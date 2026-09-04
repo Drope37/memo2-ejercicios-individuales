@@ -90,7 +90,7 @@ end
 
 post '/pagos' do
   logger.debug("POST /pagos: #{@params}")
-  monto = sistema.pagar(@params[:carrito])
+  monto = sistema.pagar(@params[:carrito], @params[:metodo_de_pago])
   status 201
   { monto_a_pagar: monto.to_f }.to_json
 end

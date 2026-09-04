@@ -3,10 +3,10 @@ class Promociones
     @promociones = promociones
   end
 
-  def monto_de(item)
+  def monto_de(item, metodo_de_pago)
     promocion = @promociones.find { |una_promocion| una_promocion.producto == item.producto }
     return item.subtotal if promocion.nil?
 
-    promocion.aplicar(item)
+    promocion.aplicar(item, metodo_de_pago)
   end
 end
