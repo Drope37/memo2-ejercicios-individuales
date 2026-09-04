@@ -1,6 +1,7 @@
 require 'date'
 require_relative './errores'
 require_relative './fabrica_de_promociones'
+require_relative './pago'
 
 class Sistema
   def initialize(carritos:, productos:, promociones:)
@@ -47,7 +48,7 @@ class Sistema
   def pagar(identificador, metodo_de_pago)
     carrito = @repositorio_carritos.buscar_por_identificador(identificador)
     promociones = Promociones.new(@repositorio_promociones.all)
-    monto = carrito.monto_a_pagar(promociones, metodo_de_pago, @fecha)
+    monto = carrito.monto_a_pagar(promociones, Pago.new(metodo_de_pago, @fecha))
     carrito.vaciar
     @repositorio_carritos.guardar(carrito)
     monto

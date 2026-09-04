@@ -24,8 +24,8 @@ class Carrito
     @items.each(&bloque)
   end
 
-  def monto_a_pagar(promociones, metodo_de_pago, fecha)
-    @items.sum { |item| promociones.monto_de(item, metodo_de_pago, fecha) }
+  def monto_a_pagar(promociones, pago)
+    @items.sum { |item| promociones.monto_de(item, pago) }
   end
 
   def vaciar
