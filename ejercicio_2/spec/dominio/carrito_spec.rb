@@ -1,5 +1,6 @@
 require_relative '../../dominio/carrito'
 require_relative '../../dominio/producto'
+require_relative '../../dominio/dos_por_uno'
 
 describe Carrito do
   it 'deberia arrancar sin items' do
@@ -33,5 +34,15 @@ describe Carrito do
     carrito.vaciar
 
     expect(carrito.cantidad_de_items).to eq(0)
+  end
+
+  it 'deberia consolidar las unidades cuando se agrega dos veces el mismo producto' do
+    carrito = described_class.new(1)
+    gaseosa = Producto.new('Gaseosa', 10)
+
+    carrito.agregar(gaseosa, 3)
+    carrito.agregar(gaseosa, 3)
+
+    expect(carrito.monto_a_pagar(Promociones.new([DosPorUno.new(gaseosa)]))).to eq(30)
   end
 end

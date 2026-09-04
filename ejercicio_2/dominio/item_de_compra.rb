@@ -9,4 +9,8 @@ class ItemDeCompra
   def subtotal
     @producto.precio * @cantidad
   end
+
+  def sumar(cantidad)
+    @cantidad += cantidad
+  end
 end

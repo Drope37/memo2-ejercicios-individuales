@@ -10,6 +10,9 @@ class Carrito
   end
 
   def agregar(producto, cantidad)
+    item = @items.find { |un_item| un_item.producto.nombre == producto.nombre }
+    return item.sumar(cantidad) unless item.nil?
+
     @items << ItemDeCompra.new(producto, cantidad)
   end
 

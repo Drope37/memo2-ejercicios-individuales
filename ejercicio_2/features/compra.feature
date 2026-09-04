@@ -19,7 +19,7 @@ Característica: Compra
             Entonces el monto a pagar es 35.0
 
     Regla: agregar el mismo producto dos veces acumula sus unidades
-        @wip
+    
         Escenario: C3 - El 2x1 aplica sobre el total de unidades del producto
             Dado la promo DosPorUno para el producto "Gaseosa"
             Cuando compro 3 unidades del producto "Gaseosa"
