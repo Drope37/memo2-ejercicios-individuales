@@ -40,7 +40,8 @@ class Sistema
 
   def pagar(identificador)
     carrito = @repositorio_carritos.buscar_por_identificador(identificador)
-    monto = carrito.monto_a_pagar
+    promociones = Promociones.new(@repositorio_promociones.all)
+    monto = carrito.monto_a_pagar(promociones)
     carrito.vaciar
     @repositorio_carritos.guardar(carrito)
     monto

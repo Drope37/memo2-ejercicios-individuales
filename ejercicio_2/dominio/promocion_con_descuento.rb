@@ -18,4 +18,8 @@ class PromocionConDescuento
   def self.crear(producto, descuento)
     new(producto, descuento)
   end
+
+  def aplicar(item)
+    item.subtotal
+  end
 end

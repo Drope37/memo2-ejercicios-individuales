@@ -1,4 +1,5 @@
 require_relative './item_de_compra'
+require_relative './promociones'
 
 class Carrito
   attr_reader :identificador
@@ -20,8 +21,8 @@ class Carrito
     @items.each(&bloque)
   end
 
-  def monto_a_pagar
-    @items.sum(&:subtotal)
+  def monto_a_pagar(promociones)
+    @items.sum { |item| promociones.monto_de(item) }
   end
 
   def vaciar
