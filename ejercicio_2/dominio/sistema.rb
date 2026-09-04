@@ -18,21 +18,20 @@ class Sistema
     producto
   end
 
-  def crear_promocion(tipo, producto, descuento)
-    promocion = FabricaDePromociones.crear(tipo, producto, descuento)
-    verificar_que_exista(producto)
+  def crear_promocion(tipo, nombre_producto, descuento)
+    promocion = FabricaDePromociones.crear(tipo, nombre_producto, descuento)
+    buscar_producto(nombre_producto)
 
-    if @repositorio_promociones.buscar_por_tipo_y_producto(tipo, producto)
-      raise PromocionDuplicada, "ya existe la promocion #{tipo} para #{producto}"
+    if @repositorio_promociones.buscar_por_tipo_y_producto(tipo, nombre_producto)
+      raise PromocionDuplicada, "ya existe la promocion #{tipo} para #{nombre_producto}"
     end
 
     @repositorio_promociones.save(promocion)
     promocion
   end
 
-  def agregar_al_carrito(identificador, producto, cantidad)
-    verificar_que_exista(producto)
-
+  def agregar_al_carrito(identificador, nombre_producto, cantidad)
+    producto = buscar_producto(nombre_producto)
     carrito = @repositorio_carritos.buscar_por_identificador(identificador)
     carrito.agregar(producto, cantidad)
     @repositorio_carritos.guardar(carrito)
@@ -47,9 +46,10 @@ class Sistema
 
   private
 
-  def verificar_que_exista(producto)
-    return if @repositorio_productos.buscar_por_nombre(producto)
+  def buscar_producto(nombre)
+    producto = @repositorio_productos.buscar_por_nombre(nombre)
+    raise ProductoInexistente, "el producto #{nombre} no existe" if producto.nil?
 
-    raise ProductoInexistente, "el producto #{producto} no existe"
+    producto
   end
 end

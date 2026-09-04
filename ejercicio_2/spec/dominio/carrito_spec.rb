@@ -1,4 +1,5 @@
 require_relative '../../dominio/carrito'
+require_relative '../../dominio/producto'
 
 describe Carrito do
   it 'deberia arrancar sin items' do
@@ -10,8 +11,8 @@ describe Carrito do
   it 'deberia sumar las unidades de los productos agregados' do
     carrito = described_class.new(1)
 
-    carrito.agregar('Gaseosa', 2)
-    carrito.agregar('Cereal', 3)
+    carrito.agregar(Producto.new('Gaseosa', 10), 2)
+    carrito.agregar(Producto.new('Cereal', 5), 3)
 
     expect(carrito.cantidad_de_items).to eq(5)
   end

@@ -18,8 +18,9 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
+  repo_productos = RepositorioProductos.new
   set :sistema,
-      Sistema.new(carritos: RepositorioCarritos.new, productos: RepositorioProductos.new,
+      Sistema.new(carritos: RepositorioCarritos.new(repo_productos), productos: repo_productos,
                   promociones: RepositorioPromociones.new)
   customer_logger.info('Iniciando sistema...')
 end
