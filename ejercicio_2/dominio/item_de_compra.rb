@@ -5,4 +5,8 @@ class ItemDeCompra
     @producto = producto
     @cantidad = cantidad
   end
+
+  def subtotal
+    @producto.precio * @cantidad
+  end
 end

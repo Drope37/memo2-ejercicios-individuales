@@ -9,4 +9,10 @@ describe ItemDeCompra do
     expect(item.producto).to eq(gaseosa)
     expect(item.cantidad).to eq(2)
   end
+
+  it 'deberia calcular su subtotal a partir del precio y la cantidad' do
+    item = described_class.new(Producto.new('Gaseosa', 10), 2)
+
+    expect(item.subtotal).to eq(20)
+  end
 end
