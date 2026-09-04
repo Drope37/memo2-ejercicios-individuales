@@ -22,4 +22,10 @@ class PromocionConDescuento
   def aplicar(item, _metodo_de_pago, _fecha)
     item.subtotal
   end
+
+  protected
+
+  def con_descuento(item)
+    item.subtotal * (DESCUENTO_MAXIMO - descuento) / DESCUENTO_MAXIMO
+  end
 end
