@@ -19,7 +19,7 @@ class PromocionConDescuento
     new(producto, descuento)
   end
 
-  def aplicar(item, _metodo_de_pago)
+  def aplicar(item, _metodo_de_pago, _fecha)
     item.subtotal
   end
 end

@@ -95,6 +95,12 @@ post '/pagos' do
   { monto_a_pagar: monto.to_f }.to_json
 end
 
+post '/date' do
+  logger.debug("POST /date: #{@params}")
+  sistema.establecer_fecha(Date.parse(@params[:fecha]))
+  status 200
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)

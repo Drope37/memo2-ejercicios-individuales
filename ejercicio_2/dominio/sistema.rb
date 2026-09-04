@@ -1,3 +1,4 @@
+require 'date'
 require_relative './errores'
 require_relative './fabrica_de_promociones'
 
@@ -6,6 +7,11 @@ class Sistema
     @repositorio_carritos = carritos
     @repositorio_productos = productos
     @repositorio_promociones = promociones
+    @fecha = Date.today
+  end
+
+  def establecer_fecha(fecha)
+    @fecha = fecha
   end
 
   def crear_producto(nombre, precio)
@@ -41,7 +47,7 @@ class Sistema
   def pagar(identificador, metodo_de_pago)
     carrito = @repositorio_carritos.buscar_por_identificador(identificador)
     promociones = Promociones.new(@repositorio_promociones.all)
-    monto = carrito.monto_a_pagar(promociones, metodo_de_pago)
+    monto = carrito.monto_a_pagar(promociones, metodo_de_pago, @fecha)
     carrito.vaciar
     @repositorio_carritos.guardar(carrito)
     monto
@@ -51,6 +57,7 @@ class Sistema
     @repositorio_carritos.delete_all
     @repositorio_productos.delete_all
     @repositorio_promociones.delete_all
+    @fecha = Date.today
   end
 
   private
