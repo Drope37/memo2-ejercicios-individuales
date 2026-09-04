@@ -16,4 +16,13 @@ describe Carrito do
 
     expect(carrito.cantidad_de_items).to eq(5)
   end
+
+  it 'deberia calcular el monto a pagar sumando sus items' do
+    carrito = described_class.new(1)
+
+    carrito.agregar(Producto.new('Gaseosa', 10), 2)
+    carrito.agregar(Producto.new('Cereal', 5), 3)
+
+    expect(carrito.monto_a_pagar).to eq(35)
+  end
 end

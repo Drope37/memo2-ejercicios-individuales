@@ -19,4 +19,8 @@ class Carrito
   def cada_item(&bloque)
     @items.each(&bloque)
   end
+
+  def monto_a_pagar
+    @items.sum(&:subtotal)
+  end
 end
