@@ -1,0 +1,28 @@
+require_relative '../../dominio/promociones'
+require_relative '../../dominio/producto'
+require_relative '../../dominio/item_de_compra'
+require_relative '../../dominio/dos_por_uno'
+
+describe Promociones do
+  it 'deberia cobrar el subtotal cuando no hay promociones' do
+    gaseosa = Producto.new('Gaseosa', 10)
+    promociones = described_class.new([])
+
+    expect(promociones.monto_de(ItemDeCompra.new(gaseosa, 2))).to eq(20)
+  end
+
+  it 'deberia aplicar la promocion del producto cuando hay una' do
+    gaseosa = Producto.new('Gaseosa', 10)
+    promociones = described_class.new([DosPorUno.new(gaseosa)])
+
+    expect(promociones.monto_de(ItemDeCompra.new(gaseosa, 2))).to eq(10)
+  end
+
+  it 'deberia cobrar el subtotal cuando la promocion es de otro producto' do
+    gaseosa = Producto.new('Gaseosa', 10)
+    cereal = Producto.new('Cereal', 5)
+    promociones = described_class.new([DosPorUno.new(gaseosa)])
+
+    expect(promociones.monto_de(ItemDeCompra.new(cereal, 2))).to eq(10)
+  end
+end
