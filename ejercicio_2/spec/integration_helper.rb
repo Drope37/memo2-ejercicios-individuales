@@ -13,7 +13,9 @@ RSpec.configure do |config|
   end
 
   config.after :each do
-    RepositorioProductos.new.delete_all
-    RepositorioPromociones.new.delete_all
+    repositorio_productos = RepositorioProductos.new
+    RepositorioCarritos.new(repositorio_productos).delete_all
+    repositorio_productos.delete_all
+    RepositorioPromociones.new(repositorio_productos).delete_all
   end
 end

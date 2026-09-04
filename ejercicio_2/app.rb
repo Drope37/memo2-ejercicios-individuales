@@ -21,7 +21,7 @@ configure do
   repo_productos = RepositorioProductos.new
   set :sistema,
       Sistema.new(carritos: RepositorioCarritos.new(repo_productos), productos: repo_productos,
-                  promociones: RepositorioPromociones.new)
+                  promociones: RepositorioPromociones.new(repo_productos))
   customer_logger.info('Iniciando sistema...')
 end
 
