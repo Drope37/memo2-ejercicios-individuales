@@ -19,13 +19,7 @@ class PromocionConDescuento
     new(producto, descuento)
   end
 
-  def aplicar(item, _pago)
-    item.subtotal
-  end
-
-  protected
-
-  def con_descuento(item)
+  def aplicar(item)
     item.subtotal * (DESCUENTO_MAXIMO - descuento) / DESCUENTO_MAXIMO
   end
 end

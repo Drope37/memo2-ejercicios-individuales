@@ -12,7 +12,11 @@ class DosPorUno
     new(producto)
   end
 
-  def aplicar(item, _pago)
+  def aplica_a?(item, _pago)
+    item.cantidad >= UNIDADES_POR_GRUPO
+  end
+
+  def aplicar(item)
     gratis = item.cantidad / UNIDADES_POR_GRUPO
     (item.cantidad - gratis) * item.producto.precio
   end

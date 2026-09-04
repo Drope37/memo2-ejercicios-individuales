@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Colision promos
 
 Antecedentes:

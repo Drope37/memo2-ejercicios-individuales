@@ -15,6 +15,10 @@ class RepositorioPromociones < AbstractRepository
     load_object(fila) unless fila.nil?
   end
 
+  def all
+    load_collection dataset.order(:id).all
+  end
+
   protected
 
   def load_object(a_hash)
