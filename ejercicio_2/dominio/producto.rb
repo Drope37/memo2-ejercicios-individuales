@@ -11,4 +11,8 @@ class Producto
     @nombre = nombre
     @precio = precio
   end
+
+  def ==(other)
+    nombre == other.nombre
+  end
 end
