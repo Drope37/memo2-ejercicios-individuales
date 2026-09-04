@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Promocion 2x1
 
 Antecedentes:
@@ -18,19 +17,19 @@ Escenario: E2 - Cuando un producto de la promo la promo no aplica
   Cuando compro 1 unidades del producto "Gaseosa"
   Y pago con "efectivo"
   Entonces el monto a pagar es 10.0
-
+@wip
 Escenario: E3 - Cuando dos productos de la promo pago 1
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 2 unidades del producto "Gaseosa"
   Y pago con "efectivo"
   Entonces el monto a pagar es 10.0
-
+@wip
 Escenario: E4 - La Promo aplica independiente del modo de pago
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 2 unidades del producto "Gaseosa"
   Y pago con "tarjeta"
   Entonces el monto a pagar es 10.0
-
+@wip
 Escenario: E5 - La Promo aplica solamente sobre los producto de la promo
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 2 unidades del producto "Gaseosa"
