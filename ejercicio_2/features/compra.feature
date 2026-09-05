@@ -46,3 +46,7 @@ Característica: Compra
     Escenario: C6 - Comprar una cantidad que no es positiva da error
         Cuando intento comprar 0 unidades del producto "Gaseosa"
         Entonces entonces obtengo error
+
+    Escenario: C7 - Pagar un carrito que no existe da error
+        Cuando intento pagar el carrito 99 con "efectivo"
+        Entonces entonces obtengo error

@@ -51,7 +51,7 @@ class Sistema
   end
 
   def pagar(identificador, metodo_de_pago)
-    carrito = @repositorio_carritos.buscar_por_identificador(identificador)
+    carrito = buscar_carrito(identificador)
     promociones = Promociones.new(@repositorio_promociones.all)
     monto = carrito.monto_a_pagar(promociones, Pago.new(metodo_de_pago, @fecha))
     carrito.vaciar
@@ -73,5 +73,12 @@ class Sistema
     raise ProductoInexistente, "el producto #{nombre} no existe" if producto.nil?
 
     producto
+  end
+
+  def buscar_carrito(identificador)
+    carrito = @repositorio_carritos.buscar_por_identificador(identificador)
+    raise CarritoInexistente, "el carrito #{identificador} no existe" if carrito.nil?
+
+    carrito
   end
 end

@@ -56,4 +56,12 @@ describe Sistema do
 
     expect { sistema.establecer_fecha('no-es-una-fecha') }.to raise_error(FechaInvalida)
   end
+
+  it 'deberia rechazar el pago de un carrito que no existe' do
+    repo_carritos = double('RepositorioCarritos', buscar_por_identificador: nil)
+    sistema = described_class.new(carritos: repo_carritos, productos: double('Productos'),
+                                  promociones: double('Promos'))
+
+    expect { sistema.pagar(99, 'efectivo') }.to raise_error(CarritoInexistente)
+  end
 end

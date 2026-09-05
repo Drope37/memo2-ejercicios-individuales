@@ -27,3 +27,6 @@ end
 
 class FechaInvalida < ErrorDeNegocio
 end
+
+class CarritoInexistente < ErrorDeNegocio
+end
