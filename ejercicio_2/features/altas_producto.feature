@@ -22,3 +22,8 @@ Característica: Altas de productos
         Escenario: PD5 - Alta de un producto sin precio da error
             Cuando doy de alta un producto sin precio
             Entonces entonces obtengo error
+
+    Escenario: PD6 - Alta de un producto con el mismo nombre en otra capitalizacion da error
+        Dado el producto "Gaseosa" que cuesta 10
+        Cuando creo otro producto "gaseosa"
+        Entonces entonces obtengo error

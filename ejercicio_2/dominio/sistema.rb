@@ -29,7 +29,7 @@ class Sistema
     producto = buscar_producto(nombre_producto)
     promocion = FabricaDePromociones.crear(tipo, producto, descuento)
 
-    if @repositorio_promociones.buscar_por_tipo_y_producto(tipo, nombre_producto)
+    if @repositorio_promociones.buscar_por_tipo_y_producto(tipo, producto.nombre)
       raise PromocionDuplicada, "ya existe la promocion #{tipo} para #{nombre_producto}"
     end
 

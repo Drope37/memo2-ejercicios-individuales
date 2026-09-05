@@ -5,7 +5,7 @@ class RepositorioProductos < AbstractRepository
   self.model_class = 'Producto'
 
   def buscar_por_nombre(nombre)
-    fila = dataset.first(nombre: nombre)
+    fila = dataset.first(Sequel.function(:lower, :nombre) => nombre.downcase)
     load_object(fila) unless fila.nil?
   end
 

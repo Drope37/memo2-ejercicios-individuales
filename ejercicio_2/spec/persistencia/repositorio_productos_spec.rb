@@ -20,6 +20,13 @@ describe RepositorioProductos, :integration do
     expect(encontrado.nombre).to eq('Gaseosa')
   end
 
+  it 'deberia encontrar un producto sin importar su capitalizacion del nombre' do
+    repositorio = described_class.new
+    repositorio.save(Producto.new('Gaseosa', 10))
+
+    expect(repositorio.buscar_por_nombre('gaseosa').nombre).to eq('Gaseosa')
+  end
+
   it 'deberia devolver nil si no existe un producto con ese nombre' do
     expect(described_class.new.buscar_por_nombre('Gaseosa')).to be_nil
   end
