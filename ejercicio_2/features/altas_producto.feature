@@ -27,3 +27,7 @@ Característica: Altas de productos
         Dado el producto "Gaseosa" que cuesta 10
         Cuando creo otro producto "gaseosa"
         Entonces entonces obtengo error
+
+    Escenario: PD7 - Alta de un producto con el nombre vacio da error
+        Cuando el producto "" que cuesta 10
+        Entonces entonces obtengo error
