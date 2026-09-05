@@ -42,3 +42,7 @@ Característica: Compra
             Y compro 1 unidad del producto "Cereal"
             Y pago con "efectivo"
             Entonces el monto a pagar es 5.0
+
+    Escenario: C6 - Comprar una cantidad que no es positiva da error
+        Cuando intento comprar 0 unidades del producto "Gaseosa"
+        Entonces entonces obtengo error

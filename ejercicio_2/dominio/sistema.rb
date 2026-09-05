@@ -38,6 +38,8 @@ class Sistema
   end
 
   def agregar_al_carrito(identificador, nombre_producto, cantidad)
+    raise CantidadInvalida, "la cantidad #{cantidad} es invalida" unless cantidad.to_i.positive?
+
     producto = buscar_producto(nombre_producto)
     carrito = @repositorio_carritos.buscar_por_identificador(identificador)
     carrito.agregar(producto, cantidad)

@@ -40,4 +40,13 @@ describe Sistema do
 
     expect { sistema.agregar_al_carrito(1, 'Gaseosa', 2) }.to raise_error(ProductoInexistente)
   end
+
+  it 'deberia rechazar agregar al carrito una cantidad que no es positiva' do
+    gaseosa = Producto.new('Gaseosa', 10)
+    repo_productos = double('RepositorioProductos', buscar_por_nombre: gaseosa)
+    sistema = described_class.new(carritos: double('Carritos'), productos: repo_productos,
+                                  promociones: double('Promos'))
+
+    expect { sistema.agregar_al_carrito(1, 'Gaseosa', 0) }.to raise_error(CantidadInvalida)
+  end
 end

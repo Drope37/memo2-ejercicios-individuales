@@ -13,6 +13,9 @@ end
 class PrecioInvalido < ErrorDeNegocio
 end
 
+class CantidadInvalida < ErrorDeNegocio
+end
+
 class DescuentoInvalido < ErrorDeNegocio
 end
 
