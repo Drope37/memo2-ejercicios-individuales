@@ -24,7 +24,7 @@ describe Sistema do
 
   it 'deberia rechazar una promo del mismo tipo sobre el mismo producto' do
     gaseosa = Producto.new('Gaseosa', 10)
-    promo = DescuentoConTarjeta.new('Gaseosa', 10)
+    promo = DescuentoConTarjeta.new(gaseosa, 10)
     repo_productos = double('RepositorioProductos', buscar_por_nombre: gaseosa)
     repo_promos = double('RepositorioPromociones', buscar_por_tipo_y_producto: promo)
     sistema = described_class.new(carritos: double('Carritos'), productos: repo_productos,
