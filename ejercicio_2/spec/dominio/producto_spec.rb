@@ -27,4 +27,8 @@ describe Producto do
   it 'deberia ser igual a otro producto con el mismo nombre en otra capitalizacion' do
     expect(described_class.new('Gaseosa', 10)).to eq(described_class.new('gaseosa', 10))
   end
+
+  it 'no deberia ser igual a algo que no es un producto' do
+    expect(described_class.new('Gaseosa', 10)).not_to eq(nil)
+  end
 end

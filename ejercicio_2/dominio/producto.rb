@@ -13,6 +13,6 @@ class Producto
   end
 
   def ==(other)
-    nombre.casecmp?(other.nombre)
+    other.is_a?(Producto) && nombre.casecmp?(other.nombre)
   end
 end
