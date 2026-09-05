@@ -1,5 +1,4 @@
 require_relative './item_de_compra'
-require_relative './promociones'
 
 class Carrito
   attr_reader :identificador
