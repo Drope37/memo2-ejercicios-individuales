@@ -24,3 +24,6 @@ end
 
 class PromocionDuplicada < ErrorDeNegocio
 end
+
+class FechaInvalida < ErrorDeNegocio
+end

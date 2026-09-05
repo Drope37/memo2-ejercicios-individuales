@@ -49,4 +49,11 @@ describe Sistema do
 
     expect { sistema.agregar_al_carrito(1, 'Gaseosa', 0) }.to raise_error(CantidadInvalida)
   end
+
+  it 'deberia rechazar una fecha invalida' do
+    sistema = described_class.new(carritos: double('Carritos'), productos: double('Productos'),
+                                  promociones: double('Promos'))
+
+    expect { sistema.establecer_fecha('no-es-una-fecha') }.to raise_error(FechaInvalida)
+  end
 end

@@ -12,7 +12,9 @@ class Sistema
   end
 
   def establecer_fecha(fecha)
-    @fecha = fecha
+    @fecha = Date.parse(fecha.to_s)
+  rescue ArgumentError, TypeError
+    raise FechaInvalida, "la fecha #{fecha} es invalida"
   end
 
   def crear_producto(nombre, precio)

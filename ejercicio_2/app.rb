@@ -97,7 +97,7 @@ end
 
 post '/date' do
   logger.debug("POST /date: #{@params}")
-  sistema.establecer_fecha(Date.parse(@params[:fecha]))
+  sistema.establecer_fecha(@params[:fecha])
   status 200
 end
 
