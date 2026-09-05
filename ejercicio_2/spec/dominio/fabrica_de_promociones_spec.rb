@@ -18,4 +18,10 @@ describe FabricaDePromociones do
 
     expect(promo).to be_a(DescuentoDeFinDeSemana)
   end
+
+  it 'deberia rechazar un tipo de promocion que no existe' do
+    expect do
+      described_class.crear('3x4', Producto.new('Gaseosa', 10), nil)
+    end.to raise_error(TipoDePromocionInvalido)
+  end
 end

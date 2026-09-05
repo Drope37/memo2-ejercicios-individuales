@@ -16,5 +16,8 @@ end
 class DescuentoInvalido < ErrorDeNegocio
 end
 
+class TipoDePromocionInvalido < ErrorDeNegocio
+end
+
 class PromocionDuplicada < ErrorDeNegocio
 end

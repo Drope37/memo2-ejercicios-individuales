@@ -41,3 +41,7 @@ Característica: Altas de promos
         Escenario: PM8 - Promo Tarjeta con -10% de descuento da error
             Cuando la promo Tarjeta para el producto "Gaseosa" con -10 %
             Entonces entonces obtengo error
+
+    Escenario: PM9 - Promo con un tipo que no existe da error
+        Cuando la promo "3x4" para el producto "Gaseosa"
+        Entonces entonces obtengo error
