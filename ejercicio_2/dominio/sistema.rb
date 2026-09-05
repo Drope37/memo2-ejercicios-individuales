@@ -43,9 +43,10 @@ class Sistema
     raise CantidadInvalida, "la cantidad #{cantidad} es invalida" unless cantidad.to_i.positive?
 
     producto = buscar_producto(nombre_producto)
-    carrito = @repositorio_carritos.buscar_por_identificador(identificador)
+    carrito = @repositorio_carritos.buscar_por_identificador(identificador) ||
+              Carrito.new(identificador)
     carrito.agregar(producto, cantidad)
-    @repositorio_carritos.guardar(carrito)
+    @repositorio_carritos.save(carrito)
     carrito
   end
 
@@ -54,7 +55,7 @@ class Sistema
     promociones = Promociones.new(@repositorio_promociones.all)
     monto = carrito.monto_a_pagar(promociones, Pago.new(metodo_de_pago, @fecha))
     carrito.vaciar
-    @repositorio_carritos.guardar(carrito)
+    @repositorio_carritos.save(carrito)
     monto
   end
 

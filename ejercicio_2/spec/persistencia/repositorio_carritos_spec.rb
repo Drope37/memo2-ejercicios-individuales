@@ -16,13 +16,14 @@ describe RepositorioCarritos, :integration do
     carrito.agregar(gaseosa, 2)
     carrito.agregar(cereal, 3)
 
-    repositorio.guardar(carrito)
+    repositorio.save(carrito)
 
     expect(repositorio.buscar_por_identificador(1).cantidad_de_items).to eq(5)
   end
 
-  it 'deberia devolver un carrito vacio si nunca se uso ese identificador' do
+  it 'no deberia encontrar un carrito que nunca se uso' do
     repositorio = described_class.new(RepositorioProductos.new)
-    expect(repositorio.buscar_por_identificador(99).cantidad_de_items).to eq(0)
+
+    expect(repositorio.buscar_por_identificador(99)).to be_nil
   end
 end

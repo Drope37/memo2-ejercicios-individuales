@@ -1,7 +1,8 @@
 require_relative './item_de_compra'
 
 class Carrito
-  attr_reader :identificador
+  attr_reader :identificador, :created_on, :updated_on
+  attr_accessor :id
 
   def initialize(identificador)
     @identificador = identificador
