@@ -41,3 +41,10 @@ Escenario: EC5 - Cuando tengo dos promos del mismo sobre el mismo producto aplic
   Cuando compro 2 unidad del producto "Gaseosa"
   Y pago con "tarjeta"
   Entonces el monto a pagar es 6.0
+
+Escenario: EC6 - Cuando el 2x1 no puede aplicar por la cantidad aplica la promo siguiente
+  Dado la promo DosPorUno para el producto "Gaseosa"
+  Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
+  Cuando compro 1 unidad del producto "Gaseosa"
+  Y pago con "tarjeta"
+  Entonces el monto a pagar es 3.0
