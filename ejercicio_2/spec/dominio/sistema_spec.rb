@@ -64,4 +64,20 @@ describe Sistema do
 
     expect { sistema.pagar(99, 'efectivo') }.to raise_error(CarritoInexistente)
   end
+
+  it 'deberia rechazar el pago con un identificador de carrito que no es un numero' do
+    sistema = described_class.new(carritos: double('Carritos'), productos: double('Productos'),
+                                  promociones: double('Promos'))
+
+    expect { sistema.pagar('abc', 'efectivo') }.to raise_error(IdentificadorInvalido)
+  end
+
+  it 'deberia rechazar agregar al carrito con un identificador que no es un numero' do
+    sistema = described_class.new(carritos: double('Carritos'), productos: double('Productos'),
+                                  promociones: double('Promos'))
+
+    expect do
+      sistema.agregar_al_carrito('abc', 'Gaseosa', 2)
+    end.to raise_error(IdentificadorInvalido)
+  end
 end

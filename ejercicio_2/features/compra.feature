@@ -50,3 +50,11 @@ Característica: Compra
     Escenario: C7 - Pagar un carrito que no existe da error
         Cuando intento pagar el carrito 99 con "efectivo"
         Entonces entonces obtengo error
+
+    Escenario: C8 - Pagar con un identificador de carrito invalido da error
+        Cuando intento pagar el carrito "abc" con "efectivo"
+        Entonces entonces obtengo error
+    
+    Escenario: C9 - Agregar a un carrito con identificador invalido da error
+        Cuando intento comprar 2 unidades del producto "Gaseosa" en el carrito "abc"
+        Entonces entonces obtengo error

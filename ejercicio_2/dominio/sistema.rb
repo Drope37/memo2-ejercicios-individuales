@@ -42,16 +42,16 @@ class Sistema
   def agregar_al_carrito(identificador, nombre_producto, cantidad)
     raise CantidadInvalida, "la cantidad #{cantidad} es invalida" unless cantidad.to_i.positive?
 
+    numero = numero_de_carrito(identificador)
     producto = buscar_producto(nombre_producto)
-    carrito = @repositorio_carritos.buscar_por_identificador(identificador) ||
-              Carrito.new(identificador)
+    carrito = @repositorio_carritos.buscar_por_identificador(numero) || Carrito.new(numero)
     carrito.agregar(producto, cantidad)
     @repositorio_carritos.save(carrito)
     carrito
   end
 
   def pagar(identificador, metodo_de_pago)
-    carrito = buscar_carrito(identificador)
+    carrito = buscar_carrito(numero_de_carrito(identificador))
     promociones = Promociones.new(@repositorio_promociones.all)
     monto = carrito.monto_a_pagar(promociones, Pago.new(metodo_de_pago, @fecha))
     carrito.vaciar
@@ -80,5 +80,11 @@ class Sistema
     raise CarritoInexistente, "el carrito #{identificador} no existe" if carrito.nil?
 
     carrito
+  end
+
+  def numero_de_carrito(identificador)
+    Integer(identificador)
+  rescue ArgumentError, TypeError
+    raise IdentificadorInvalido, "el identificador de carrito #{identificador} es invalido"
   end
 end

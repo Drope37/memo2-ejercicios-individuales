@@ -30,3 +30,6 @@ end
 
 class CarritoInexistente < ErrorDeNegocio
 end
+
+class IdentificadorInvalido < ErrorDeNegocio
+end
